@@ -11,6 +11,8 @@ Vagrant.require_version ">= 2.0.0"
 Vagrant.configure("2") do |config|
   # Box used ("rockylinux/9" is compatible with the provider "vmware_desktop")
   config.vm.box = "rockylinux/9"
+  # The URL for the box for Rocky Linux 9 is currently incorrect since 2025
+  config.vm.box_url = 'https://dl.rockylinux.org/pub/rocky/9/images/x86_64/Rocky-9-Vagrant-VMware.latest.x86_64.box'
 
   # Box must be up to date
   config.vm.box_check_update = true
@@ -44,6 +46,9 @@ Vagrant.configure("2") do |config|
   # Provisioning script
   config.vm.provision "shell", path: "provisioning.sh", env: {
     "TIMEZONE" => "Europe/Paris", # Timezone to be used by the system and PHP
+    "APACHE_TIMEOUT" => "120", # Amount of time the server will wait for certain events before failing a request
+    "COMPOSER_INSTALL" => "true", # Install the Composer tool or not
+    "MARIADB_INSTALL" => "true", # Install a MariaDB server or not
     "MARIADB_VERSION" => "10.6", # MariaDB version to use (currently : 10.6, 10.11, 11.4, 11.8, 12.1)
     "PHP_VERSION" => "8.4", # PHP version to use (currently : 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5)
     "PHP_FRAMEWORK" => "", # PHP framework used to configure the web server accordingly (cakephp, laravel, symfony or nothing)
@@ -56,6 +61,7 @@ Vagrant.configure("2") do |config|
     "PHP_MAX_EXECUTION_TIME" => "120", # This sets the maximum time in seconds a script is allowed to run before it is terminated by the parser
     "PHP_XDEBUG_MODE" => "debug", # This setting controls which Xdebug features are enabled (off, develop, coverage, debug, gcstats, profile, trace)
     "PHP_XDEBUG_CLIENT_HOST" => "192.168.2.1", # Configures the IP address or hostname where Xdebug will attempt to connect to when initiating a debugging connection
-    "PHP_XDEBUG_START_WITH_REQUEST" => "default" # A Function Trace, Garbage Collection Statistics, Profiling, or Step Debugging can be activated at the start of a PHP request (yes, no, trigger, default)
+    "PHP_XDEBUG_START_WITH_REQUEST" => "default", # A Function Trace, Garbage Collection Statistics, Profiling, or Step Debugging can be activated at the start of a PHP request (yes, no, trigger, default)
+    "PHPMYADMIN_INSTALL" => "true" # Install the phpMyAdmin tool or not
   }
 end
