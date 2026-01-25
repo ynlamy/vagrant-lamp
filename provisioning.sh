@@ -12,7 +12,9 @@ sed -i 's/SELINUX=\(enforcing\|permissive\)/SELINUX=disabled/' /etc/selinux/conf
 if [ "$(firewall-cmd --state)" = "running" ]; then
   echo "Adding firewalld rules..."
   firewall-cmd --zone=public --permanent --add-service=http --quiet
-  firewall-cmd --zone=public --permanent --add-service=mysql --quiet
+  if [ "$MARIADB_INSTALL" == "true" ]; then
+    firewall-cmd --zone=public --permanent --add-service=mysql --quiet
+  fi
   firewall-cmd --reload --quiet
 fi
 
