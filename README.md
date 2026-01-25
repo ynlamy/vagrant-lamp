@@ -22,8 +22,11 @@ The php version and some PHP parameters can be defined through the ``Vagrantfile
   # Provisioning script
   config.vm.provision "shell", path: "provisioning.sh", env: {
     "TIMEZONE" => "Europe/Paris", # Timezone to be used by the system and PHP
+    "APACHE_TIMEOUT" => "120", # Amount of time the server will wait for certain events before failing a request
+    "COMPOSER_INSTALL" => "true", # Install the Composer tool or not
+    "MARIADB_INSTALL" => "true", # Install a MariaDB server or not
     "MARIADB_VERSION" => "10.6", # MariaDB version to use (currently : 10.6, 10.11, 11.4, 11.8, 12.1)
-    "PHP_VERSION" => "8.4", # PHP version to use (currently : 7.4, 8.0, 8.1, 8.2, 8.3, 8.4)
+    "PHP_VERSION" => "8.4", # PHP version to use (currently : 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5)
     "PHP_FRAMEWORK" => "", # PHP framework used to configure the web server accordingly (cakephp, laravel, symfony or nothing)
     "PHP_ERROR_REPORTING" => "E_ALL", # Sets which PHP errors are reported
     "PHP_DISPLAY_ERRORS" => "On", # This determines whether errors should be printed to the screen as part of the output
@@ -34,9 +37,9 @@ The php version and some PHP parameters can be defined through the ``Vagrantfile
     "PHP_MAX_EXECUTION_TIME" => "120", # This sets the maximum time in seconds a script is allowed to run before it is terminated by the parser
     "PHP_XDEBUG_MODE" => "debug", # This setting controls which Xdebug features are enabled (off, develop, coverage, debug, gcstats, profile, trace)
     "PHP_XDEBUG_CLIENT_HOST" => "192.168.2.1", # Configures the IP address or hostname where Xdebug will attempt to connect to when initiating a debugging connection
-    "PHP_XDEBUG_START_WITH_REQUEST" => "default" # A Function Trace, Garbage Collection Statistics, Profiling, or Step Debugging can be activated at the start of a PHP request (yes, no, trigger, default)
+    "PHP_XDEBUG_START_WITH_REQUEST" => "default", # A Function Trace, Garbage Collection Statistics, Profiling, or Step Debugging can be activated at the start of a PHP request (yes, no, trigger, default)
+    "PHPMYADMIN_INSTALL" => "true" # Install the phpMyAdmin tool or not
   }
-  ...
 ```
 
 This LAMP environment must be started using Vagrant.
@@ -52,18 +55,18 @@ This LAMP environment must be started using Vagrant.
     default: Installing LAMP...
     default: Installing Composer...
     default: Configuring Apache/httpd...
-    default: Configuring MariaDB...
     default: Configuring PHP...
     default: Configuring phpinfo...
     default: Configuring phpMyAdmin...
+    default: Configuring MariaDB...
     default: Starting LAMP...
     default:
     default: LAMP is ready !
     default: - Apache/httpd version : 2.4.62
     default: - MariaDB version : 10.6.24
-    default: - PHP version : 8.4.16
+    default: - PHP version : 8.4.17
     default: - phpMyAdmin version : 5.2.3
-    default: - Composer version : 2.9.2
+    default: - Composer version : 2.9.4
     default:
     default: Informations :
     default: - Web server URL : http://127.0.0.1/
