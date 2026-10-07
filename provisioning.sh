@@ -58,7 +58,7 @@ enabled = 1" > /etc/yum.repos.d/mariadb.repo
   dnf -y -q install mariadb-server &>/dev/null
 fi
 
-dnf -y -q install httpd php php-bz2 php-gd php-intl php-mbstring php-mysqlnd php-ldap php-zip php-xdebug &>/dev/null
+dnf -y -q install httpd php php-bcmath php-bz2 php-gd php-intl php-mbstring php-mysqlnd php-ldap php-zip php-xdebug &>/dev/null
 
 if [ -z "$PHPMYADMIN_INSTALL" ]; then
   PHPMYADMIN_INSTALL="true"
