@@ -64,10 +64,10 @@ This LAMP environment must be started using Vagrant.
     default:
     default: LAMP is ready !
     default: - Apache/httpd version : 2.4.62
-    default: - MariaDB version : 10.6.24
-    default: - PHP version : 8.4.17
+    default: - MariaDB version : 10.11.19
+    default: - PHP version : 8.4.26
     default: - phpMyAdmin version : 5.2.3
-    default: - Composer version : 2.9.4
+    default: - Composer version : 2.10.3
     default:
     default: Informations :
     default: - Web server URL : http://127.0.0.1/
