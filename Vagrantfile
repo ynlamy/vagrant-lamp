@@ -50,7 +50,7 @@ Vagrant.configure("2") do |config|
     "COMPOSER_INSTALL" => "true", # Install the Composer tool or not
     "MARIADB_INSTALL" => "true", # Install a MariaDB server or not
     "MARIADB_VERSION" => "10.11", # MariaDB version to use (currently : 10.6, 10.11, 11.4, 11.8, 12.3, 13.0)
-    "PHP_VERSION" => "8.4", # PHP version to use (currently : 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5)
+    "PHP_VERSION" => "8.4", # PHP version to use (currently : 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6)
     "PHP_FRAMEWORK" => "", # PHP framework used to configure the web server accordingly (cakephp, laravel, symfony or nothing)
     "PHP_ERROR_REPORTING" => "E_ALL", # Sets which PHP errors are reported
     "PHP_DISPLAY_ERRORS" => "On", # This determines whether errors should be printed to the screen as part of the output

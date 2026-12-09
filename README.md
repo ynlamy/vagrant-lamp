@@ -26,7 +26,7 @@ The php version and some PHP parameters can be defined through the ``Vagrantfile
     "COMPOSER_INSTALL" => "true", # Install the Composer tool or not
     "MARIADB_INSTALL" => "true", # Install a MariaDB server or not
     "MARIADB_VERSION" => "10.11", # MariaDB version to use (currently : 10.6, 10.11, 11.4, 11.8, 12.3, 13.0)
-    "PHP_VERSION" => "8.4", # PHP version to use (currently : 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5)
+    "PHP_VERSION" => "8.4", # PHP version to use (currently : 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6)
     "PHP_FRAMEWORK" => "", # PHP framework used to configure the web server accordingly (cakephp, laravel, symfony or nothing)
     "PHP_ERROR_REPORTING" => "E_ALL", # Sets which PHP errors are reported
     "PHP_DISPLAY_ERRORS" => "On", # This determines whether errors should be printed to the screen as part of the output
@@ -64,10 +64,10 @@ This LAMP environment must be started using Vagrant.
     default:
     default: LAMP is ready !
     default: - Apache/httpd version : 2.4.62
-    default: - MariaDB version : 10.11.19
-    default: - PHP version : 8.4.26
+    default: - MariaDB version : 10.11.20
+    default: - PHP version : 8.4.28
     default: - phpMyAdmin version : 5.2.3
-    default: - Composer version : 2.10.3
+    default: - Composer version : 2.11.3
     default:
     default: Informations :
     default: - Web server URL : http://127.0.0.1/
